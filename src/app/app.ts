@@ -198,4 +198,10 @@ export class App implements AfterViewInit, OnDestroy {
     form.addEventListener('submit', onSubmit);
     this.cleanupFns.push(() => form.removeEventListener('submit', onSubmit));
   }
+
+  document.querySelectorAll('*').forEach(el => {
+  if (el.getBoundingClientRect().right > document.documentElement.clientWidth) {
+    console.log(el, el.getBoundingClientRect().right);
+  }
+});
 }
