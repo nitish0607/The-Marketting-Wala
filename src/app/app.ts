@@ -44,7 +44,6 @@ export class App implements AfterViewInit, OnDestroy {
     this.countObserver?.disconnect();
   }
 
-  // Helper to pre-select a pricing plan in the form
   selectService(serviceName: string): void {
     if (!this.isBrowser) return;
     const selectEl = document.getElementById('serviceNeeded') as HTMLSelectElement | null;
@@ -173,7 +172,7 @@ export class App implements AfterViewInit, OnDestroy {
             })
           });
         } catch {
-          // Webhook error par bhi WhatsApp redirect chalega
+          // Webhook fail hone par bhi WhatsApp flow chalega
         }
       }
 
@@ -198,10 +197,4 @@ export class App implements AfterViewInit, OnDestroy {
     form.addEventListener('submit', onSubmit);
     this.cleanupFns.push(() => form.removeEventListener('submit', onSubmit));
   }
-
-  document.querySelectorAll('*').forEach(el => {
-  if (el.getBoundingClientRect().right > document.documentElement.clientWidth) {
-    console.log(el, el.getBoundingClientRect().right);
-  }
-});
 }

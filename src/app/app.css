@@ -1,9 +1,18 @@
-/* Mobile Horizontal Overflow Fix */
+/* Mobile Horizontal Overflow & Jitter Fix */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body,
 app-root {
-  max-width: 100%;
+  width: 100%;
+  max-width: 100vw;
   overflow-x: clip;
+  margin: 0;
+  padding: 0;
 }
 
 .hero-section,
@@ -11,19 +20,33 @@ app-root {
 .section-light,
 .section-dark,
 .navbar,
-footer {
+footer,
+.container,
+.container-fluid {
   max-width: 100%;
   overflow-x: clip;
 }
 
-/* Prevent animated/positioned elements from stretching mobile width */
-.whatsapp-float {
-  right: 16px;
-  bottom: 16px;
+.row {
+  margin-left: 0;
+  margin-right: 0;
 }
 
-.whatsapp-float::before {
+.row > * {
+  max-width: 100%;
+}
+
+/* Prevent animated/positioned elements from stretching mobile width */
+.whatsapp-float,
+a.btn-success.position-fixed {
+  right: 16px !important;
+  bottom: 16px !important;
+}
+
+.whatsapp-float::before,
+a.btn-success.position-fixed::before {
   animation: none;
+  display: none;
 }
 
 @media (max-width: 767.98px) {
@@ -50,8 +73,10 @@ footer {
   .pricing-card,
   .testimonial-card,
   .analytics-panel,
-  .contact-panel {
+  .contact-panel,
+  #pricing .card {
     padding: 1.4rem;
+    overflow: hidden;
   }
 
   .popular-badge {
@@ -61,7 +86,14 @@ footer {
     text-overflow: ellipsis;
   }
 
-  .navbar-brand {
-    font-size: 1.08rem;
+  .navbar-brand,
+  #mainNavbar .navbar-brand {
+    font-size: 1.05rem;
+  }
+
+  a.btn-success.position-fixed {
+    margin: 0 !important;
+    padding: 0.5rem 0.9rem !important;
+    font-size: 0.85rem;
   }
 }
