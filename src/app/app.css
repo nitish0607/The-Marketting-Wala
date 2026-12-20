@@ -97,3 +97,39 @@ a.btn-success.position-fixed::before {
     font-size: 0.85rem;
   }
 }
+
+.whatsapp-float,
+a.whatsapp-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1050;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.42);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float:hover,
+a.whatsapp-float:hover {
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 16px 34px rgba(16, 185, 129, 0.55);
+}
+
+@media (max-width: 767.98px) {
+  .whatsapp-float,
+  a.whatsapp-float {
+    width: 52px;
+    height: 52px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
